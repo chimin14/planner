@@ -1,35 +1,62 @@
-# 🌸 Pastel Planner
+# ✨ Planner — your life project
 
-A soft, pastel planner app for prayers, habits, weight, water and snacks.
-It is a **PWA** (Progressive Web App): one website that you can install like an app on
-**iPhone**, **Android (Xiaomi)** and **MacBook**. It is written in plain HTML, CSS and
-JavaScript, with no frameworks and no build step.
+A glassy, metallic, bubbly planner for your **health**, **habits** and **rituals**.
+It is a **PWA** (Progressive Web App): one website that installs like an app on
+**iPhone**, **Android (Xiaomi)** and **MacBook**, and adapts to each screen. It is written in
+plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-## What is in version 1
+## What's inside (version 2)
 
-| Tab | What it does |
-| --- | --- |
-| 🏠 **Today** | One card per tracker: the 5 prayers as tappable circles with the next prayer countdown, a water ring with **+1 glass**, today's habits with streaks, a small weight chart, and your next reminders. |
-| 🕌 **Prayers** | Today's prayer times (with sunrise), calculated **offline from your location**. Tick each prayer, see your streak and a 4-week heatmap. |
-| 🌱 **Habits** | Add your own habits with an emoji. One tap to complete, 🔥 streak counter, 4-week heatmap. |
-| ⚖️ **Weight** | Save your weight by date, see a line chart, a goal line and your total change. |
-| ✨ **Assistant** | A placeholder for the AI assistant, which will come in a later version. |
-| ⚙️ **Settings** | Location and calculation method, prayer / water / snack reminders, water goal, backup export and import. |
+- **Entrance animation:** glowing particles swirl into a halo, then "You are the author" fades in.
+  When you come back, it greets you by name.
+- **Onboarding:** your name, a style (5 themes), the goals that would make your year,
+  the habits you want to repeat, and your wishes in your own words.
+- **Assistant:** it reads your answers (including keywords in your wishes, like "sleep" or
+  "exams") and makes a plan with goals, daily habits and a morning / afternoon / evening rhythm.
+  Tap the glowing orb at the top to ask it about your week, weight, water, prayers, habits or your day.
+- **Home:** one main screen you can customize. Tap **Customize home** to move cards (↑ ↓),
+  hide them (✕) or add them back.
+- **Health 💧:** water ring with +1 glass, weight chart with a goal line and history, water and snack reminders.
+- **Habits 🌱:** daily habits with 🔥 streaks and a 4-week grid, plus goals by area.
+- **Rituals 🌙:** the 5 prayer times from your location, prayer streak, and a daily intention.
+- **Settings ⚙️:** style, location and prayer method, all reminders, redo your plan, backup.
 
-All data is saved **only on your device** (in the browser's `localStorage`). Use
+### Themes
+
+Plum & gold (default), Rose quartz, Pearl silver, Midnight chrome, Sage & bronze.
+Each theme is just a set of CSS variables at the top of `css/style.css`, so adding your own is easy.
+
+### Screens
+
+- **Phones:** one column, floating glass tab bar at the bottom, sizes scale with the screen
+  (tested at 320px, iPhone 13 and Pixel 7 widths).
+- **Mac / iPad:** the tab bar becomes a sidebar and cards flow in 2 to 3 columns.
+- Cards rise in as you scroll, the header turns to glass, and the background bubbles move slowly.
+- If your device has "reduce motion" turned on, the animations are switched off.
+
+### About the assistant
+
+Right now the assistant runs **on your device with simple rules** (`js/assistant.js`), so it
+works offline and needs no account. To make it a real AI later (for example Claude), we would
+add a tiny server that keeps the API key secret and forwards your question. The app already
+has the place for it: `assistantAnswer()` is the only function that would change.
+
+All data is saved **only on your device** (in `localStorage`). Use
 **Settings → Export backup** to download a `.json` file, and **Import backup** on another
-device to move your data.
+device to move your data. Your data from version 1 is brought over automatically.
 
 ## Files
 
 ```
-index.html      the pages and layout
-css/style.css   the pastel design (one accent color per tracker)
-js/prayer.js    prayer time calculation (no internet needed)
-js/app.js       everything else: data, trackers, reminders, settings
-sw.js           service worker: offline support + opening the app from a notification
-manifest.json   app name, colors and icons for installing
-icons/          app icons
+index.html         the layout: intro, onboarding, pages, assistant
+css/style.css      the glassy metallic design and the 5 themes
+js/intro.js        the particle entrance animation and rising bubbles
+js/assistant.js    goals, habits, plan builder and assistant answers
+js/prayer.js       prayer time calculation (no internet needed)
+js/app.js          data, pages, trackers, reminders, settings
+sw.js              service worker: offline support + opening the app from a notification
+manifest.json      app name, colors and icons for installing
+icons/             app icons
 ```
 
 ## Run it on your computer
@@ -94,8 +121,7 @@ opens the app when a notification is tapped.
 
 ## Coming next
 
-- 🍽️ Meals and calories, 🩸 period tracker, 📚 skills and courses, 💞 intimacy
-  (with a PIN lock for private sections)
-- 🌙 Dark mode
-- ✨ The AI assistant: weekly review, focus goals and "ask my planner"
+- 🍽️ Meals and calories and 🩸 cycle tracking (Health), 📚 skills and courses (Habits),
+  💞 intimacy (with a PIN lock for private sections)
+- ✨ Connect the assistant to a real AI model
 - 🔔 Push server for reminders when the app is closed

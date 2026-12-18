@@ -1,13 +1,15 @@
 // sw.js — service worker. It saves the app files on the device so the
 // planner opens instantly and works without internet.
 // Change the version number when you update the files, so phones get the new version.
-const CACHE = 'planner-v1';
+const CACHE = 'planner-v2';
 const FILES = [
   './',
   './index.html',
   './css/style.css',
   './js/app.js',
   './js/prayer.js',
+  './js/assistant.js',
+  './js/intro.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
