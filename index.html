@@ -4,222 +4,173 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Planner</title>
-  <meta name="theme-color" content="#fdf6f9">
-  <meta name="description" content="My pastel planner: prayers, habits, weight and reminders.">
-  <!-- Makes it feel like a real app when added to the iPhone home screen -->
+  <meta name="description" content="Your life project: health, habits and rituals in one glassy planner.">
+  <meta name="theme-color" content="#1d1124">
+  <!-- Makes it feel like a real app on iPhone, Android and Mac -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Planner">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="top-bar">
-    <div>
-      <p class="top-date" id="topDate"></p>
-      <h1 id="pageTitle">Today</h1>
+<body data-theme="plum">
+
+  <!-- Soft floating bubbles behind everything (small ones are added by JS) -->
+  <div class="bubbles" id="bubbles">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+  </div>
+
+  <!-- ================= ENTRANCE ANIMATION ================= -->
+  <div class="overlay" id="intro">
+    <canvas id="introCanvas"></canvas>
+    <div class="intro-text" id="introText">
+      <p class="eyebrow">Your life project</p>
+      <h1 class="display metal-text" id="introTitle">You are the <em>author</em></h1>
+      <p id="introSub">Everything that lives in your head finds its place here: your health, your habits, your rituals. Treat it gently.</p>
+      <button class="btn" id="introBtn">Begin ✨</button>
     </div>
-    <button class="icon-btn" data-go="settings" aria-label="Settings">⚙️</button>
-  </header>
+  </div>
 
-  <main>
-    <!-- ============ TODAY ============ -->
-    <section class="page active" id="page-today">
-      <div class="card accent-prayer" data-go="prayers">
-        <div class="card-head">
-          <h2>🕌 Prayers</h2>
-          <span class="pill" id="todayNextPrayer"></span>
-        </div>
-        <div class="prayer-dots" id="todayPrayerDots"></div>
-      </div>
+  <!-- ================= ONBOARDING (first launch) ================= -->
+  <div class="overlay" id="onboarding">
+    <div class="ob-card glass">
+      <div class="progress" id="obProgress"></div>
 
-      <div class="card accent-water">
-        <div class="card-head">
-          <h2>💧 Water</h2>
-          <span class="pill" id="waterText"></span>
-        </div>
-        <div class="water-row">
-          <div class="ring" id="waterRing"><span id="waterCount">0</span></div>
-          <div class="water-buttons">
-            <button class="btn" id="waterAdd">+ 1 glass</button>
-            <button class="btn ghost" id="waterRemove">− undo</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card accent-habit">
-        <div class="card-head">
-          <h2>🌱 Habits</h2>
-          <span class="pill" id="todayHabitCount"></span>
-        </div>
-        <ul class="habit-list" id="todayHabits"></ul>
-      </div>
-
-      <div class="card accent-weight" data-go="weight">
-        <div class="card-head">
-          <h2>⚖️ Weight</h2>
-          <span class="pill" id="todayWeight">—</span>
-        </div>
-        <div id="todayWeightChart"></div>
-      </div>
-
-      <div class="card accent-snack">
-        <div class="card-head">
-          <h2>🔔 Next reminders</h2>
-        </div>
-        <ul class="simple-list" id="todayReminders"></ul>
-      </div>
-    </section>
-
-    <!-- ============ PRAYERS ============ -->
-    <section class="page" id="page-prayers">
-      <div class="card accent-prayer">
-        <p class="muted" id="prayerLocation"></p>
-        <ul class="prayer-list" id="prayerList"></ul>
-      </div>
-      <div class="card accent-prayer">
-        <div class="card-head">
-          <h2>🔥 Prayer streak</h2>
-          <span class="pill" id="prayerStreak"></span>
-        </div>
-        <p class="muted small">Days in a row with all 5 prayers marked.</p>
-        <div class="heatmap" id="prayerHeatmap"></div>
-      </div>
-    </section>
-
-    <!-- ============ HABITS ============ -->
-    <section class="page" id="page-habits">
-      <form class="card accent-habit add-form" id="habitForm">
-        <input id="habitEmoji" maxlength="2" placeholder="🌸" class="emoji-input" aria-label="Emoji">
-        <input id="habitName" placeholder="New habit, e.g. Read 10 pages" required>
-        <button class="btn" type="submit">Add</button>
-      </form>
-      <div id="habitCards"></div>
-    </section>
-
-    <!-- ============ WEIGHT ============ -->
-    <section class="page" id="page-weight">
-      <form class="card accent-weight add-form" id="weightForm">
-        <input id="weightValue" type="number" step="0.1" min="20" max="300" placeholder="kg" required>
-        <input id="weightDate" type="date" required>
-        <button class="btn" type="submit">Save</button>
-      </form>
-      <div class="card accent-weight">
-        <div class="card-head">
-          <h2>📈 Progress</h2>
-          <span class="pill" id="weightChange"></span>
-        </div>
-        <div id="weightChart"></div>
-        <label class="row-label">Goal weight (kg)
-          <input id="weightGoal" type="number" step="0.1" placeholder="optional">
+      <!-- Step 1: name -->
+      <section class="ob-step" data-step="0">
+        <p class="eyebrow">Step 1 · Hello</p>
+        <h2 class="display">Let's plan your <em class="metal-text">life project</em></h2>
+        <p>You are the greatest project of your life. A few small choices and you're in. Everything can be changed later.</p>
+        <label class="label">What should I call you?
+          <input id="obName" placeholder="Your name" autocomplete="given-name">
         </label>
-      </div>
-      <div class="card accent-weight">
-        <h2>History</h2>
-        <ul class="simple-list" id="weightHistory"></ul>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ AI ASSISTANT (placeholder) ============ -->
-    <section class="page" id="page-ai">
-      <div class="card accent-ai">
-        <h2>✨ AI assistant</h2>
-        <p>Coming soon! Your planner will get an assistant that can:</p>
-        <ul class="simple-list">
-          <li>📝 Write a weekly review of your prayers, habits and weight</li>
-          <li>🎯 Suggest one or two focus goals for next week</li>
-          <li>💬 Answer questions like “How did my weight change this month?”</li>
-          <li>📚 Help plan your study week around your courses</li>
-        </ul>
-        <div class="add-form disabled">
-          <input placeholder="Ask my planner…" disabled>
-          <button class="btn" disabled>Send</button>
+      <!-- Step 2: style -->
+      <section class="ob-step" data-step="1">
+        <p class="eyebrow">Step 2 · Choose your style</p>
+        <h2 class="display">Pick a <em>mood</em></h2>
+        <p>Tap a style. The page changes right away, and you can switch any time.</p>
+        <div class="themes" id="obThemes"></div>
+      </section>
+
+      <!-- Step 3: goals -->
+      <section class="ob-step" data-step="2">
+        <p class="eyebrow">Step 3 · Your goals</p>
+        <h2 class="display">What would make this year <em>yours?</em></h2>
+        <p>Pick as many as you like, or write your own.</p>
+        <div class="chips" id="obGoals"></div>
+        <div class="add-row">
+          <input id="obGoalInput" placeholder="Or write your own goal…">
+          <button class="btn small" data-action="ob-add-goal">Add</button>
         </div>
-        <p class="muted small">We are building the trackers first. The assistant will be added in a later version.</p>
-      </div>
-    </section>
+      </section>
 
-    <!-- ============ SETTINGS ============ -->
-    <section class="page" id="page-settings">
-      <div class="card accent-prayer">
-        <h2>🕌 Prayer times</h2>
-        <button class="btn" id="locateBtn">📍 Use my location</button>
-        <p class="muted small" id="locationText"></p>
-        <div class="two-cols">
-          <label class="row-label">Latitude <input id="latInput" type="number" step="0.0001"></label>
-          <label class="row-label">Longitude <input id="lonInput" type="number" step="0.0001"></label>
+      <!-- Step 4: habits -->
+      <section class="ob-step" data-step="3">
+        <p class="eyebrow">Step 4 · Your habits</p>
+        <h2 class="display">Small things you want to <em>repeat</em></h2>
+        <p>Tiny daily actions add up. Choose a few to start.</p>
+        <div class="chips" id="obHabits"></div>
+        <div class="add-row">
+          <input id="obHabitInput" placeholder="Or add your own habit…">
+          <button class="btn small" data-action="ob-add-habit">Add</button>
         </div>
-        <label class="row-label">Method
-          <select id="methodSelect"></select>
-        </label>
-        <label class="row-label">Asr
-          <select id="asrSelect">
-            <option value="1">Standard (Shafi, Maliki, Hanbali)</option>
-            <option value="2">Hanafi</option>
-          </select>
-        </label>
-      </div>
+      </section>
 
-      <div class="card accent-snack">
-        <h2>🔔 Reminders</h2>
-        <button class="btn" id="notifyBtn">Allow notifications</button>
-        <button class="btn ghost" id="testNotifyBtn">Send a test</button>
-        <p class="muted small" id="notifyStatus"></p>
+      <!-- Step 5: rituals and wishes -->
+      <section class="ob-step" data-step="4">
+        <p class="eyebrow">Step 5 · Rituals and wishes</p>
+        <h2 class="display">Tell me your <em>wishes</em></h2>
+        <p>Dreams, worries, things you want more of. I'll turn them into a plan.</p>
+        <textarea id="obWishes" placeholder="e.g. I want to feel healthier, study better for my exams and pray on time…"></textarea>
+        <label class="switch"><input type="checkbox" id="obPrayers" checked> Remind me of the 5 prayers (times follow my location)</label>
+        <label class="switch"><input type="checkbox" id="obWater" checked> Remind me to drink water</label>
+        <label class="switch"><input type="checkbox" id="obSnacks" checked> Remind me to eat snacks</label>
+      </section>
 
-        <h3>Prayers</h3>
-        <label class="switch-row"><input type="checkbox" id="prayerRemindOn"> Remind me for prayers</label>
-        <label class="row-label">Minutes before (0 = on time)
-          <input id="prayerRemindBefore" type="number" min="0" max="60">
-        </label>
-
-        <h3>Water</h3>
-        <label class="switch-row"><input type="checkbox" id="waterRemindOn"> Remind me to drink water</label>
-        <div class="two-cols">
-          <label class="row-label">From <input id="waterStart" type="time"></label>
-          <label class="row-label">Until <input id="waterEnd" type="time"></label>
+      <!-- Step 6: the assistant creates the plan -->
+      <section class="ob-step" data-step="5">
+        <div id="obLoading">
+          <div class="loader"><i></i><i></i><i></i></div>
+          <p class="eyebrow" style="text-align:center">Your assistant is creating your plan…</p>
         </div>
-        <label class="row-label">Every (minutes)
-          <input id="waterEvery" type="number" min="15" max="360" step="5">
-        </label>
-        <label class="row-label">Daily goal (glasses)
-          <input id="waterGoal" type="number" min="1" max="20">
-        </label>
+        <div id="obPlan" hidden></div>
+      </section>
 
-        <h3>Snacks</h3>
-        <label class="switch-row"><input type="checkbox" id="snackRemindOn"> Remind me to eat a snack</label>
-        <ul class="simple-list" id="snackList"></ul>
-        <div class="add-form">
-          <input id="snackTime" type="time">
-          <button class="btn" id="snackAdd" type="button">Add time</button>
+      <div class="ob-nav">
+        <button class="btn ghost small" data-action="ob-back" id="obBack">Back</button>
+        <button class="btn" data-action="ob-next" id="obNext">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= THE APP ================= -->
+  <div class="app" id="app">
+    <header class="top-bar" id="topBar">
+      <div>
+        <p class="eyebrow" id="topDate"></p>
+        <h1 class="display" id="pageTitle">Home</h1>
+      </div>
+      <div class="top-actions">
+        <button class="orb" data-action="open-assistant" aria-label="Open assistant" title="Assistant"></button>
+        <button class="round-btn" data-go="settings" aria-label="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="edit-bar card glass">
+          <div class="card-head"><h2 class="display">Customize your home</h2>
+            <button class="btn small" data-action="toggle-edit">Done</button></div>
+          <p class="muted small">Use ↑ ↓ to move cards and ✕ to hide them. Tap a card below to add it back.</p>
+          <div class="chips" id="hiddenWidgets"></div>
         </div>
-      </div>
+        <div class="grid" id="homeGrid"></div>
+      </section>
+      <section class="page" id="page-health"><div class="grid" id="healthGrid"></div></section>
+      <section class="page" id="page-habits"><div class="grid" id="habitsGrid"></div></section>
+      <section class="page" id="page-rituals"><div class="grid" id="ritualsGrid"></div></section>
+      <section class="page" id="page-settings"><div class="grid" id="settingsGrid"></div></section>
+    </main>
 
-      <div class="card accent-ai">
-        <h2>💾 Your data</h2>
-        <p class="muted small">Everything is saved only on this device. Export a backup file to move it to your phone or laptop.</p>
-        <button class="btn" id="exportBtn">Export backup</button>
-        <label class="btn ghost file-btn">Import backup
-          <input type="file" id="importInput" accept="application/json,.json" hidden>
-        </label>
-        <button class="btn danger" id="resetBtn">Delete all data</button>
-      </div>
-    </section>
-  </main>
+    <nav class="nav glass">
+      <button data-go="home" class="active"><span>✦</span>Home</button>
+      <button data-go="health"><span>💧</span>Health</button>
+      <button data-go="habits"><span>🌱</span>Habits</button>
+      <button data-go="rituals"><span>🌙</span>Rituals</button>
+    </nav>
+  </div>
 
-  <nav class="tab-bar">
-    <button data-go="today" class="active"><span>🏠</span>Today</button>
-    <button data-go="prayers"><span>🕌</span>Prayers</button>
-    <button data-go="habits"><span>🌱</span>Habits</button>
-    <button data-go="weight"><span>⚖️</span>Weight</button>
-    <button data-go="ai"><span>✨</span>Assistant</button>
-  </nav>
+  <!-- ================= ASSISTANT ================= -->
+  <div class="dim" id="dim" data-action="close-assistant"></div>
+  <div class="sheet glass" id="assistant">
+    <div class="sheet-head">
+      <span class="orb" style="width:36px;height:36px"></span>
+      <h2 class="display">Assistant</h2>
+      <button class="round-btn" data-action="close-assistant" aria-label="Close">✕</button>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="chips" id="chatChips"></div>
+    <form class="add-row" id="chatForm">
+      <input id="chatInput" placeholder="Ask your planner…" autocomplete="off">
+      <button class="btn small" type="submit">Send</button>
+    </form>
+  </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast glass" id="toast"></div>
 
   <script src="js/prayer.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/intro.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
